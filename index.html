@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Journey of a Tissue Sample</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  
+
+  <div class="hero-page" id="parallax">
+    <h1>The Journey of a Tissue Sample</h1>
+    <p>Scroll and follow the journey</p>
+    <div class="cell one" aria-hidden="true"></div>
+    <div class="cell two" aria-hidden="true"></div>
+    <div class="parallax-images image-one"><img src="assets/microtome.png"></div>
+    <div class="parallax-images image-two"><img src="assets/microscope.png"></div>
+    <img class="tissue-layer" src="assets/Gemini_Generated_Image (1).png">
+  </div>
+
+  <section class="fixation">
+  <h2>Collection and fixation</h2>
+  <article class="card reveal from-left">
+    <h3>Biopsy</h3>
+    <p>A small piece of tissue is taken from the patient.</p>
+  </article>
+  <article class="card reveal from-right">
+    <h3>10% formalin</h3>
+    <p>Fixation stops decay and preserves the tissue's structure.</p>
+  </article>
+</section>
+
+<section class="processing">
+  <div class="pin">
+    <h2>Processing</h2>
+    <div class="track">
+      <article class="step"><h3>Dehydration</h3><p>It is takken through ascending grades of alocohol. Alcohol removes water.</p></article>
+      <article class="step"><h3>Clearing</h3><p>Xylene removes the alcohol.</p></article>
+      <article class="step"><h3>Infiltration</h3><p>Molten wax fills the tissue.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="embedding">
+  <h2>Embedding</h2>
+  <p>The tissue is set in wax so it can be cut thinly.</p>
+  <div class="scene">
+    <div class="block" aria-hidden="true">
+      <div class="face front"><span class="tissue"></span></div>
+      <div class="face right"></div>
+      <div class="face top"></div>
+      <div class="face left"></div>
+      <div class="face bottom"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sectioning">
+  <div class="progress" aria-hidden="true"></div>
+  <h2>Sectioning</h2>
+  <p>A microtome cuts slices about 4–5 µm thick.</p>
+  <div class="slice">Section 1</div>
+  <div class="slice">Section 2</div>
+  <div class="slice">Section 3</div>
+  <div class="slice">Section 4<span class="tissue"></span></div>
+  <div class="slice">Section 5<span class="tissue"></span></div>
+</section>
+
+<section class="staining">
+  <h2>Staining</h2>
+  <div class="cards">
+    <button class="flip" aria-pressed="false">
+      <span class="inner">
+        <span class="side-a">H&amp;E</span>
+        <span class="side-b">Nuclei blue-purple, cytoplasm pink</span>
+      </span>
+    </button>
+    <button class="flip" aria-pressed="false">
+      <span class="inner">
+        <span class="side-a">PAS</span>
+        <span class="side-b">Glycogen, mucins and basement membranes magenta</span>
+      </span>
+    </button>
+    <button class="flip" aria-pressed="false">
+      <span class="inner">
+        <span class="side-a">Masson's trichrome</span>
+        <span class="side-b">Collagen blue or green, muscle red</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<section class="microscope">
+  <h2>Microscopy</h2>
+  <div class="tray">
+    <figure class="view" tabindex="0">
+      <img src="./assets/photomicrograph/liver.jpg" alt="Liver section">
+      <figcaption>Liver</figcaption>
+    </figure>
+    <figure class="view" tabindex="0">
+      <img src="./assets/photomicrograph/kidney.jpg" alt="Kidney section">
+      <figcaption>Kidney</figcaption>
+    </figure>
+    <figure class="view" tabindex="0">
+      <img src="./assets/photomicrograph/tissue 9.jpg" alt="Skin section">
+      <figcaption>Skin</figcaption>
+    </figure>
+  </div>
+</section>
+      
+  
+</body>
+</html>
