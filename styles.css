@@ -122,7 +122,6 @@ h1 {
   left: 80%;
   width: 15rem;
   --speed: 0.5;
-  translate: 0 calc(var(--scroll, 0) * var(--speed) * 1px);
 }
 
 .image-two {
@@ -132,7 +131,6 @@ h1 {
   width: 15rem;
   transform: rotate(-30deg);
   --speed: 0.8;
-  translate: 0 calc(var(--scroll, 0) * var(--speed) * 1px);
 }
 
 .tissue-layer {
@@ -146,16 +144,13 @@ h1 {
   z-index: 2;
   pointer-events: none;
 
-  will-change: transform;
   --speed: 0.8;
-  translate: 0 calc(var(--scroll, 0) * var(--speed) * 1px);
 }
 
 .cell {
   position: absolute;
   border-radius: 50%;
   opacity: 0.6;
-  translate: 0 calc(var(--scroll, 0) * var(--speed) * 1px);
 }
 
 .one { width: 200px; height: 200px; top: 10%; left: 70%; background: #b0306a; --speed: 0.5; }
@@ -181,16 +176,11 @@ h1 {
 }
 
  .reveal {
-  opacity: 0;
-  transition: opacity 0.6s, translate 0.6s;
+   opacity: 1;
+   translate: 0 0;
 }
- .from-left  { translate: -80px 0; }
- .from-right { translate: 80px 0; }
-
- .reveal.show {
-  opacity: 1;
-  translate: 0 0;
-}
+ .from-left,
+ .from-right { translate: 0 0; }
 
 .processing { 
   height: 300vh;
@@ -248,7 +238,6 @@ h1 {
   height: 140px;
   transform-style: preserve-3d;
   transform: rotateX(var(--rx, -15deg)) rotateY(var(--ry, -25deg));
-  transition: transform 0.2s;
 }
 
 .face {
@@ -333,7 +322,6 @@ h1 {
   display: grid;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.6s;
 }
 
 .side-a, .side-b {
@@ -348,7 +336,6 @@ h1 {
 .side-a { background: var(--haematoxylin); color: white; }
 .side-b { background: var(--eosin); color: var(--plum-900); transform: rotateY(180deg); }
 
-.flip:hover .inner { transform: rotateY(10deg); }
 .flip[aria-pressed="true"] .inner { transform: rotateY(180deg); }
 
 .sectioning {
@@ -369,9 +356,6 @@ h1 {
   transform-origin: left;
   z-index: 10;
   transform: scaleX(0);
-  animation: scroller linear;
-  animation-timeline: view();
-  animation-range: entry 0% exit 100%;
   
 }
 
@@ -384,9 +368,6 @@ h1 {
   border: 1px solid #d9c9a3;
   font-family: var(--font-heading);
   position: relative;
-  animation: slice-fade linear;
-  animation-timeline: view();
-  animation-range: entry 0% cover 40%;
 
 }
 
@@ -429,7 +410,6 @@ h1 {
 
 .view {
   margin: 0;
-  transition: scale 0.3s, translate 0.3s, filter 0.3s;
 }
 
 .view img {
@@ -439,21 +419,6 @@ h1 {
   object-fit: cover;
   border-radius: 50%;          /* like looking down an eyepiece */
   border: 6px solid var(--plum-700);
-  transition: box-shadow 0.3s;
-}
-
-.tray:has(.view:is(:hover, :focus)) .view:not(:is(:hover, :focus)) {
-  filter: blur(2px) brightness(0.6);
-}
-
-.tray .view:is(:hover, :focus) {
-  scale: 1.25;
-  translate: 0 -1rem;
-  z-index: 1;
-}
-
-.view:is(:hover, :focus) img {
-  box-shadow: 0 1.5rem 3rem #000a, 0 0 2rem var(--eosin);
 }
 
 .diagnosis {
@@ -505,9 +470,6 @@ h1 {
 
 .slides figure {
   position: relative; 
-  animation: grid-animate 700ms ease-out backwards;
-  animation-timeline: view();
-  animation-range: entry 0% cover 40%;
   min-width: 0;
   min-height: 0;
   overflow: hidden;
@@ -583,7 +545,186 @@ h1 {
 }
 
 
-@media (prefers-reduced-motion: reduce) {
-.reveal { translate: 0 0; transition: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .image-one,
+  .image-two,
+  .tissue-layer,
+  .cell {
+    translate: 0 calc(var(--scroll, 0) * var(--speed) * 1px);
+  }
 
+  .tissue-layer {
+    will-change: transform;
+  }
+
+  .reveal {
+    opacity: 0;
+    transition: opacity 0.6s, translate 0.6s;
+  }
+
+  .from-left { translate: -80px 0; }
+  .from-right { translate: 80px 0; }
+  .reveal.show { opacity: 1; translate: 0 0; }
+
+  .block { transition: transform 0.2s; }
+  .inner { transition: transform 0.6s; }
+  .flip:hover .inner { transform: rotateY(10deg); }
+
+  .progress {
+    animation: scroller linear;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+
+  .slice {
+    animation: slice-fade linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+
+  .view { transition: scale 0.3s, translate 0.3s, filter 0.3s; }
+  .view img { transition: box-shadow 0.3s; }
+
+  .tray:has(.view:is(:hover, :focus)) .view:not(:is(:hover, :focus)) {
+    filter: blur(2px) brightness(0.6);
+  }
+
+  .tray .view:is(:hover, :focus) {
+    scale: 1.25;
+    translate: 0 -1rem;
+    z-index: 1;
+  }
+
+  .view:is(:hover, :focus) img {
+    box-shadow: 0 1.5rem 3rem #000a, 0 0 2rem var(--eosin);
+  }
+
+  .slides figure {
+    animation: grid-animate 700ms ease-out backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; translate: 0 0; }
+}
+
+@media (max-width: 48rem) {
+  .hero-page {
+    min-height: 100svh;
+    height: auto;
+    padding: 3rem 1rem 5rem;
+    text-align: center;
+  }
+
+  .hero-page h1 {
+    max-width: 18ch;
+    font-size: clamp(2rem, 8vw, 3.5rem);
+  }
+
+  .hero-page p { margin: 1rem 0 8rem; }
+
+  .image-one {
+    top: auto;
+    right: 3%;
+    bottom: 20%;
+    left: auto;
+    width: clamp(8rem, 24vw, 10rem);
+  }
+
+  .image-two {
+    top: 10%;
+    left: 3%;
+    width: clamp(8rem, 24vw, 10rem);
+  }
+
+  .tissue-layer { bottom: -2%; }
+
+  .fixation,
+  .staining,
+  .sectioning,
+  .microscope {
+    padding: 3rem 1rem;
+  }
+
+  .fixation { gap: 1.25rem; }
+
+  .processing {
+    height: auto;
+    padding: 3rem 0;
+  }
+
+  .pin {
+    position: static;
+    height: auto;
+    gap: 1.5rem;
+    overflow: visible;
+  }
+
+  .pin h2 { padding: 0 1rem; }
+
+  .track {
+    width: 100%;
+    padding: 0 1rem;
+    display: grid;
+    gap: 1rem;
+  }
+
+  .step {
+    width: 100%;
+    max-width: none;
+    padding: 1.25rem;
+  }
+
+  .embedding { padding: 3rem 1rem; }
+  .scene { padding: 2rem 1rem; }
+  .sectioning { gap: 1.5rem; }
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .tray { gap: 1rem; }
+  .view img { width: clamp(8rem, 38vw, 12rem); }
+
+  .diagnosis { margin: 2rem 1rem; }
+  .diagnosis canvas { width: min(100%, 50rem); height: auto; }
+  .diagnosis h3 { font-size: clamp(1.25rem, 6vw, 2rem); }
+
+  .archive { padding: 0 1rem 2rem; }
+  .slides {
+    height: auto;
+    grid-template-areas:
+      "a b"
+      "c d"
+      "e f"
+      "x x"
+      "g h"
+      "i j"
+      "k l";
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+  }
+
+  .slides figure { aspect-ratio: 1; }
+  .slides img { width: 100%; height: 100%; }
+  .slides figcaption { font-size: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .processing {
+    height: auto;
+    padding: 3rem 0;
+  }
+
+  .pin {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .track {
+    width: 100%;
+    flex-direction: column;
+    padding: 0 1rem;
+  }
+
+  .step { width: 100%; max-width: none; }
 }

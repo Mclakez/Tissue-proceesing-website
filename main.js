@@ -3,17 +3,21 @@ const fix = document.querySelectorAll(".reveal")
 const canvas = document.querySelector('canvas')
 const ctx = canvas.getContext('2d')
 const particles = []
+const motionPreference = window.matchMedia("(prefers-reduced-motion: no-preference)")
+const mobileLayout = window.matchMedia("(max-width: 48rem)")
 let mouseX = Infinity
 let mouseY = Infinity
+let particleFrame = null
 
-window.addEventListener("scroll", function() {
-    const offset = window.scrollY
-    // parallax.style.backgroundPositionY = offset * 0.7 + "px" 
+function updateScrollMotion() {
     document.documentElement.style.setProperty(
-    "--scroll",
-    window.scrollY
-  );
-})
+        "--scroll",
+        motionPreference.matches ? window.scrollY : 0
+    )
+}
+
+window.addEventListener("scroll", updateScrollMotion)
+motionPreference.addEventListener("change", updateScrollMotion)
 
 const options = {
     root: null,
@@ -39,6 +43,11 @@ const processing = document.querySelector('.processing');
 const track = document.querySelector('.track');
 
 function moveTrack() {
+  if (!motionPreference.matches || mobileLayout.matches) {
+    track.style.translate = "0 0"
+    return
+  }
+
   const box = processing.getBoundingClientRect();
   const scrollableHeight = box.height - window.innerHeight;
   const progress = Math.min(Math.max(-box.top / scrollableHeight, 0), 1);
@@ -49,6 +58,8 @@ function moveTrack() {
 
 window.addEventListener('scroll', moveTrack);
 window.addEventListener('resize', moveTrack);
+motionPreference.addEventListener('change', moveTrack);
+mobileLayout.addEventListener('change', moveTrack);
 moveTrack();
 
 // window.addEventListener("scroll", () => {
@@ -64,6 +75,8 @@ const scene = document.querySelector('.scene');
 const block = document.querySelector('.block');
 
 scene.addEventListener('pointermove', (e) => {
+  if (!motionPreference.matches || mobileLayout.matches) return
+
   const box = scene.getBoundingClientRect();
   const x = (e.clientX - box.left) / box.width - 0.5;  // -0.5 to 0.5
   const y = (e.clientY - box.top) / box.height - 0.5;
@@ -122,7 +135,7 @@ img.addEventListener('load', () => {
     }
   }
   
-  drawParticles()
+  if (motionPreference.matches) drawParticles()
 })
 
 function drawParticles() {
@@ -135,17 +148,33 @@ function drawParticles() {
     ctx.fillStyle =particle.color
     ctx.fill()
   })
-  requestAnimationFrame(drawParticles)
+
+  if (motionPreference.matches && particleFrame === null) {
+    particleFrame = requestAnimationFrame(() => {
+      particleFrame = null
+      drawParticles()
+    })
+  }
 }
 
-canvas,addEventListener('mousemove', (e) => {
+motionPreference.addEventListener("change", () => {
+  if (motionPreference.matches && particles.length > 0) {
+    drawParticles()
+  } else if (particleFrame !== null) {
+    cancelAnimationFrame(particleFrame)
+    particleFrame = null
+  }
+})
+
+canvas.addEventListener('mousemove', (e) => {
+  if (!motionPreference.matches) return
   mouseX = e.offsetX
   mouseY = e.offsetY
 })
 
-canvas,addEventListener('mouseleave', (e) => {
-  mouseX = e.offsetX
-  mouseY = e.offsetY
+canvas.addEventListener('mouseleave', () => {
+  mouseX = Infinity
+  mouseY = Infinity
 })
 
 const REPEL_RADIUS = 50
