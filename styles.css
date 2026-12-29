@@ -357,6 +357,7 @@ h1 {
   display: grid;
   justify-items: center;
   gap: 3rem;
+  background: var(--bg-light);
 }
 
 .progress {
@@ -454,6 +455,133 @@ h1 {
 .view:is(:hover, :focus) img {
   box-shadow: 0 1.5rem 3rem #000a, 0 0 2rem var(--eosin);
 }
+
+.diagnosis {
+  display: grid;
+  place-items: center;
+  position: relative;
+  margin-block:  4rem;
+}
+
+.diagnosis h3 {
+  position: absolute;
+}
+
+.diagnosis canvas {
+  z-index: 2;
+}
+
+.archive {
+  min-height: 100vh;
+}
+
+.archive h2 {
+  margin-bottom: 2rem;
+  margin-top: 3rem;
+  text-align: center;
+}
+
+.slides {
+  height: 100vh;
+  display: grid;
+  gap: 1rem;
+  grid-template-areas: 
+  'a b c d'
+  'l x x e'
+  'k x x f'
+  'j i h g'
+  ;
+
+  grid-template-rows: repeat(4, 25%);
+  grid-template-columns: 240px auto auto 240px; 
+
+  --stagger-delay: 100ms;
+}
+
+.slides img {
+  max-width: 100%;
+  object-fit: cover;
+}
+
+.slides figure {
+  position: relative; 
+  animation: grid-animate 700ms ease-out backwards;
+  animation-timeline: view();
+  animation-range: entry 0% cover 40%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.slides figcaption {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.slides .a {
+  grid-area: a;
+  animation-delay: calc(1 * var(--stagger-delay));
+}
+.slides .b {
+  grid-area: b;
+  animation-delay: calc(2 * var(--stagger-delay));
+}
+.slides .c {
+  grid-area: c;
+  animation-delay: calc(3 * var(--stagger-delay));
+}
+.slides .d {
+  grid-area: d;
+  animation-delay: calc(4 * var(--stagger-delay));
+}
+.slides .e {
+  grid-area: e;
+  animation-delay: calc(5 * var(--stagger-delay));
+}
+.slides .f {
+  grid-area: f;
+  animation-delay: calc(6 * var(--stagger-delay));
+}
+.slides .g {
+  grid-area: g;
+  animation-delay: calc(7 * var(--stagger-delay));
+}
+.slides .h {
+  grid-area: h;
+  animation-delay: calc(8 * var(--stagger-delay));
+}
+.slides .i {
+  grid-area: i;
+  animation-delay: calc(9 * var(--stagger-delay));
+}
+.slides .j {
+  grid-area: j;
+  animation-delay: calc(10 * var(--stagger-delay));
+}
+.slides .k {
+  grid-area: k;
+  animation-delay: calc(11 * var(--stagger-delay));
+}
+.slides .l {
+  grid-area: l;
+  animation-delay: calc(12 * var(--stagger-delay));
+}
+.slides .x {
+  grid-area: x;
+  animation-delay: calc(10 * var(--stagger-delay));
+}
+
+@keyframes grid-animate {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
 
 @media (prefers-reduced-motion: reduce) {
 .reveal { translate: 0 0; transition: none; }
