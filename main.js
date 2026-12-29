@@ -166,13 +166,37 @@ motionPreference.addEventListener("change", () => {
   }
 })
 
-canvas.addEventListener('mousemove', (e) => {
+function updatePointerPosition(e) {
   if (!motionPreference.matches) return
-  mouseX = e.offsetX
-  mouseY = e.offsetY
+  const box = canvas.getBoundingClientRect()
+  mouseX = (e.clientX - box.left) * canvas.width / box.width
+  mouseY = (e.clientY - box.top) * canvas.height / box.height
+}
+
+canvas.addEventListener('pointerdown', (e) => {
+  updatePointerPosition(e)
+  if (e.pointerType !== 'mouse') {
+    canvas.setPointerCapture(e.pointerId)
+  }
 })
 
-canvas.addEventListener('mouseleave', () => {
+canvas.addEventListener('pointermove', updatePointerPosition)
+
+canvas.addEventListener('pointerleave', (e) => {
+  if (e.pointerType === 'mouse') {
+    mouseX = Infinity
+    mouseY = Infinity
+  }
+})
+
+canvas.addEventListener('pointerup', (e) => {
+  if (e.pointerType !== 'mouse') {
+    mouseX = Infinity
+    mouseY = Infinity
+  }
+})
+
+canvas.addEventListener('pointercancel', () => {
   mouseX = Infinity
   mouseY = Infinity
 })

@@ -434,6 +434,7 @@ h1 {
 
 .diagnosis canvas {
   z-index: 2;
+  touch-action: none;
 }
 
 .archive {
